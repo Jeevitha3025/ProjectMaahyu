@@ -7,7 +7,10 @@ import cors from "cors";
 import { GoogleGenAI } from "@google/genai";
 import { initializeApp, cert } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
-const serviceAccount = JSON.parse(process.env.SERVICE_ACCOUNT_JSON);
+
+const serviceAccount = process.env.SERVICE_ACCOUNT_JSON
+  ? JSON.parse(process.env.SERVICE_ACCOUNT_JSON)
+  : (await import("./serviceAccountKey.json", { with: { type: "json" } })).default;
 
 // ─── Firebase Admin init ──────────────────────────────────────────────────────
 initializeApp({ credential: cert(serviceAccount) });
@@ -16,16 +19,10 @@ const adminDb = getFirestore();
 // ─── Express setup ────────────────────────────────────────────────────────────
 const app = express();
 
-app.use(
-  cors({
-    origin: [
-      "https://maahyu.onrender.com",
-      "http://localhost:5173", // Vite dev server
-      "http://localhost:3000", // in case you use this too
-    ],
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: ["http://localhost:8080", "http://localhost:5173", "https://your-render-app.onrender.com"],
+  methods: ["GET", "POST"],
+}));
 app.use(express.json());
 
 // ─── Gemini AI ────────────────────────────────────────────────────────────────
