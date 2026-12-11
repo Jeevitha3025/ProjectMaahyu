@@ -99,7 +99,7 @@ app.post("/chat", async (req, res) => {
   // ── Send message to Gemini regardless ────────────────────────────────────
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-2.5-flash-lite",
       contents: message,
       config: {
         systemInstruction: `
@@ -173,7 +173,7 @@ Be extremely specific — mention actual plant/spice compounds (e.g. gingerol, t
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-2.5-flash-lite",
       contents: prompt,
       config: {
         systemInstruction:
