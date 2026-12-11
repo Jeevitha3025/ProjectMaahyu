@@ -17,7 +17,7 @@ import {
     X
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
 
 const stages = [
@@ -469,6 +469,10 @@ const Profile = () => {
         </div>
 
       </main>
+
+      <div className="text-center py-4 text-xs text-muted-foreground">
+        <Link to="/security-policy" className="hover:underline">Security Policy</Link>
+      </div>
 
       <MaaMindChatbot />
     </div>
