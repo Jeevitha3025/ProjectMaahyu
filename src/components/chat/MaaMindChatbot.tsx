@@ -8,7 +8,7 @@ const MaaMindChatbot = () => {
   const [messages, setMessages] = useState<any[]>([]);
   const [input,    setInput]    = useState("");
   const [loading,  setLoading]  = useState(false);
-  const [isOpen,   setIsOpen]   = useState(true);
+  const [isOpen,   setIsOpen]   = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
