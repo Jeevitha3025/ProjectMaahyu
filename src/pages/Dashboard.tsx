@@ -130,7 +130,7 @@ const Dashboard = () => {
                 <p className="text-sm text-muted-foreground mb-4">
                   See your emotional journey insights - weekly patterns, improvements, and personalized recommendations.
                 </p>
-                <Link to="/maa-wrapped">
+                <Link to="/maawrapped">
                   <Button variant="outline" size="sm" className="rounded-full gap-2">
                     View Insights <ChevronRight className="w-4 h-4" />
                   </Button>
